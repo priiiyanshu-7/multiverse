@@ -13,7 +13,7 @@
    ───────────────────────────────────────────────────────────────────────── */
 
 window.UNIVERSE = {
-  draft: true,
+  draft: false,
 
   from: 'Priyanshu',
 
@@ -43,7 +43,7 @@ window.UNIVERSE = {
       id: 'dogs', number: '002', name: 'One Extremely Comfortable Sofa', being: 'If we were dogs',
       image: 'universes/dogs.jpg', sky: ['#101828', '#4a5266'], ground: '#dfe5ec', lights: '#ffb36a', particles: 'snow',
       message: 'If we were dogs,\nI’d still follow you everywhere.\n\nEven to the other room.\nEspecially to the other room.',
-      note: 'I took the whole sofa. You let me.',
+      note: 'Found the comfiest spot on the sofa. It was you.',
     },
     {
       id: 'hamsters', number: '003', name: 'The Tiniest Home in the Multiverse', being: 'If we were hamsters',
@@ -55,7 +55,7 @@ window.UNIVERSE = {
       id: 'pandas', number: '004', name: 'Our Exceptionally Unproductive Life', being: 'If we were pandas',
       image: 'universes/pandas.jpg', sky: ['#24303a', '#a8b4b0'], ground: '#d8e2d6', lights: '#ffd28a', particles: 'snow',
       message: 'If we were pandas,\nI’d spend my entire life eating, sleeping\nand cuddling you.\n\nWhich, honestly, is already the dream.',
-      note: 'You on my stomach. Dumplings out of reach. Worth it.',
+      note: 'You on top of me. Dumplings out of reach. Worth it.',
     },
     {
       id: 'heroes', number: '005', name: 'Saving the World Was the Easy Part', being: 'If we were superheroes',
