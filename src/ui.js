@@ -151,4 +151,11 @@ const KEY = 'every-universe-v1';
 export const progress = {
   load() { try { return JSON.parse(localStorage.getItem(KEY)) || { visited: [], stage: 0 }; } catch { return { visited: [], stage: 0 }; } },
   save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch {} },
+  clear() { try { localStorage.removeItem(KEY); } catch {} },
 };
+
+/* a true fresh start: forget every world, reload into the first screen */
+export function startOver() {
+  progress.clear();
+  location.replace(location.pathname);
+}

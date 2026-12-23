@@ -160,7 +160,7 @@ async function begin(at) {
 seed.addEventListener('click', () => begin(params.get('at') || (saved.stage >= 1 ? 'observatory' : 'intro')));
 resume.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.go === 'intro') { const p = progress.load(); p.finaleSeen = false; progress.save(p); }
+  if (b.dataset.go === 'intro') progress.clear(); // a real fresh start: no world marked visited
   begin(b.dataset.go);
 });
 

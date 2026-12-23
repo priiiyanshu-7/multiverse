@@ -5,7 +5,7 @@ import { createWorld } from '../gl/planets.js';
 import { createStars, createNebula } from '../gl/sky.js';
 import { NOISE } from '../gl/noise.js';
 import { score, MOTIF } from '../audio.js';
-import { C, say, hint, unhint, wait, reduced, clean, input, progress } from '../ui.js';
+import { C, say, hint, unhint, wait, reduced, clean, input, progress, startOver } from '../ui.js';
 
 /*
   EARTH ∞ — HOME
@@ -190,6 +190,12 @@ export function createFinale(E, obs) {
     sign.innerHTML = `${C.signOff || ''}<b></b>`;
     sign.querySelector('b').textContent = C.from || '';
     inner.appendChild(sign); ps.push(sign);
+    // the way back to the very beginning
+    const again = document.createElement('button');
+    again.className = 'ask';
+    again.textContent = 'Begin again';
+    again.addEventListener('click', startOver);
+    inner.appendChild(again); ps.push(again);
 
     art.setAttribute('aria-hidden', 'false');
     art.scrollTop = 0;
