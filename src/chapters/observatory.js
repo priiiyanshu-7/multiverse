@@ -53,22 +53,6 @@ export function createObservatory(E) {
     return w;
   });
 
-  // once visited, a tiny photograph of that life orbits its world
-  const texLoader = new THREE.TextureLoader();
-  function addCard(w) {
-    if (w.userData.card || !w.userData.u.image) return;
-    const r = w.userData.radius;
-    const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
-    const card = new THREE.Mesh(new THREE.PlaneGeometry(r * 0.62, r * 1.1), mat);
-    const border = new THREE.Mesh(new THREE.PlaneGeometry(r * 0.7, r * 1.2), new THREE.MeshBasicMaterial({ color: '#f3ece0', transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
-    border.position.z = -0.01;
-    const g = new THREE.Group(); g.add(border, card);
-    w.add(g);
-    w.userData.card = g;
-    texLoader.load(w.userData.u.image, (t) => { t.colorSpace = THREE.SRGBColorSpace; mat.map = t; mat.needsUpdate = true; });
-    gsap.to([mat, border.material], { opacity: 1, duration: 2.5, delay: 0.6 });
-  }
-
   // a million other versions: small far worlds that are not ours to visit
   const R = rng(5);
   const far = new THREE.Group();
@@ -111,7 +95,7 @@ export function createObservatory(E) {
     focus: null, f: 0, deep: 0,
     camFrom: new THREE.Vector3(), lookQ: new THREE.Quaternion(),
     active: false, entering: false, allowEnter: true,
-    onEnter: null,
+    onEnter: null, onEntering: null,
   };
   const freeQ = new THREE.Quaternion(), focusQ = new THREE.Quaternion(), tmpM = new THREE.Matrix4();
   const up = new THREE.Vector3(0, 1, 0);
@@ -219,13 +203,6 @@ export function createObservatory(E) {
     sunGlow.material.uniforms.uTime.value = t;
     worlds.forEach((w) => {
       w.userData.update(t, dt);
-      const c = w.userData.card;
-      if (c) {
-        const r = w.userData.radius, a = t * 0.18 + w.userData.index;
-        c.position.set(Math.cos(a) * r * 1.9, r * 0.35 + Math.sin(t * 0.5 + w.userData.index) * 0.15, Math.sin(a) * r * 1.9);
-        c.quaternion.copy(camera.quaternion);
-        c.rotateZ(Math.sin(t * 0.3 + w.userData.index) * 0.06);
-      }
     });
     far.rotation.y += dt * 0.002;
 
@@ -273,6 +250,7 @@ export function createObservatory(E) {
   /* ── going in ──────────────────────────────────────────────── */
   async function enter(w) {
     V.entering = true;
+    if (V.onEntering) V.onEntering(w.userData.u);
     hidePlate();
     unhint();
     const u = w.userData.u;
@@ -303,10 +281,10 @@ export function createObservatory(E) {
   /* ── arriving / returning ─────────────────────────────────── */
   function syncVisited() {
     const p = progress.load();
-    worlds.forEach((w) => { const v = p.visited.includes(w.userData.u.id); w.userData.setVisited(v); if (v) addCard(w); });
+    worlds.forEach((w) => { const v = p.visited.includes(w.userData.u.id); w.userData.setVisited(v); });
   }
 
-  async function arrive({ from = 'gate', world = null } = {}) {
+  async function arrive({ from = 'gate', world = null, quiet = false } = {}) {
     frame();
     E.use(scene, camera);
     syncVisited();
@@ -325,6 +303,7 @@ export function createObservatory(E) {
       gsap.to(E.S.uWarp, { value: 0, duration: 2.2, ease: 'power2.out' });
       gsap.to(E.F.uWash, { value: 0, duration: 2.6, ease: 'power2.out' });
       await wait(3.5);
+      if (quiet) return;
       hint(E.isMobile ? 'Drag to look around · Tap a world' : 'Drag to look around · Click a world');
       setTimeout(() => !V.focus && unhint(), 9000);
     } else if (world) {

@@ -60,6 +60,20 @@ loadedOrTimeout.then(async () => {
 const openIds = () => obs.worlds.filter((w) => w.userData.open).map((w) => w.userData.u.id);
 const allVisited = () => { const ids = openIds(); const v = progress.load().visited; return ids.length > 0 && ids.every((id) => v.includes(id)); };
 
+/* the way home: once every world is visited, the ending can be played again any time */
+const goHome = document.getElementById('gohome');
+let endingNow = false;
+const offerHome = () => goHome.classList.toggle('on', !endingNow && obs.V.active && !obs.V.entering && allVisited());
+obs.V.onEntering = () => goHome.classList.remove('on');
+async function playEnding() {
+  if (endingNow) return;
+  endingNow = true;
+  goHome.classList.remove('on');
+  const p = progress.load(); p.finaleSeen = true; progress.save(p);
+  await finale.play();
+}
+goHome.addEventListener('click', () => { if (obs.V.active && !obs.V.entering) playEnding(); });
+
 /* when she goes into a world */
 obs.V.onEnter = async (u) => {
   await home.play(u);
@@ -69,10 +83,10 @@ obs.V.onEnter = async (u) => {
   if (allVisited() && !p.finaleSeen) {
     await obs.arrive({ from: 'world', world: u.id });
     await wait(2);
-    p.finaleSeen = true; progress.save(p);
-    await finale.play();
+    await playEnding();
   } else {
     await obs.arrive({ from: 'world', world: u.id });
+    offerHome();
   }
 };
 
@@ -81,13 +95,22 @@ async function run(at) {
     await cosmos.intro();
     const p = progress.load(); p.stage = Math.max(p.stage, 1); progress.save(p);
     await obs.arrive({ from: 'gate' });
+    offerHome();
   } else if (at === 'gate') {
     await cosmos.gateOnly();
     await obs.arrive({ from: 'gate' });
+    offerHome();
   } else if (at === 'observatory') {
     E.F.uFade.value = 0;
     gsap.to(E.F.uFade, { value: 1, duration: 3 });
     await obs.arrive({ from: 'gate' });
+    offerHome();
+  } else if (at === 'ending') {
+    // the whole ending again: the worlds fall into line, home, the album, the letter
+    E.F.uFade.value = 0;
+    gsap.to(E.F.uFade, { value: 1, duration: 3 });
+    await obs.arrive({ from: 'gate', quiet: true });
+    await playEnding();
   } else if (at === 'world') {
     // dev: ?at=world&id=pandas
     E.F.uFade.value = 1;
@@ -111,6 +134,8 @@ const resume = threshold.querySelector('.threshold-resume');
 const note = threshold.querySelector('.threshold-note');
 const saved = progress.load();
 if (saved.stage >= 1 && !params.get('at')) { resume.hidden = false; note.hidden = true; }
+const sawEveryWorld = (C.universes || []).length > 0 && C.universes.every((u) => (saved.visited || []).includes(u.id));
+if (saved.finaleSeen || sawEveryWorld) resume.querySelector('[data-go="ending"]').hidden = false;
 if (saved.finaleSeen) resume.querySelector('[data-go="letter"]').hidden = false;
 
 const sound = document.getElementById('sound');

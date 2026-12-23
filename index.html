@@ -37,6 +37,7 @@
     <p class="threshold-note">Headphones on. Lights low.<br />Touch the light.</p>
     <div class="threshold-resume" hidden>
       <button data-go="observatory">Return to the observatory</button>
+      <button data-go="ending" hidden>Watch the ending again</button>
       <button data-go="letter" hidden>Read the letter again</button>
       <button data-go="intro">Begin again</button>
     </div>
@@ -54,6 +55,9 @@
   <div id="album" aria-hidden="true">
     <div class="book"></div>
   </div>
+
+  <!-- Once every world is visited: the way home, any time -->
+  <button id="gohome" aria-label="Take me home"><i></i><i></i><span>Take me home</span></button>
 
   <!-- Sound: two little lights -->
   <button id="sound" aria-label="Sound on" aria-pressed="true"><span></span><span></span></button>
