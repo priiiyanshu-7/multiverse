@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#020206" />
+  <meta name="robots" content="noindex" />
+  <title>In Every Universe</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/caveat-500.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/content.js"></script>
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- Words appear here, one moment at a time -->
+  <div id="stage" aria-live="polite"></div>
+
+  <!-- Name of the focused world in the observatory -->
+  <div id="plate" aria-live="polite">
+    <div class="plate-num"></div>
+    <div class="plate-name"></div>
+    <div class="plate-being"></div>
+    <div class="plate-act"></div>
+  </div>
+
+  <div id="hint"></div>
+
+  <!-- Begin -->
+  <div id="threshold">
+    <button id="seed" aria-label="Begin">
+      <span class="seed-a"></span><span class="seed-b"></span>
+    </button>
+    <p class="threshold-loading">Gathering every version of us…</p>
+    <p class="threshold-note">Headphones on. Lights low.<br />Touch the light.</p>
+    <div class="threshold-resume" hidden>
+      <button data-go="observatory">Return to the observatory</button>
+      <button data-go="letter" hidden>Read the letter again</button>
+      <button data-go="intro">Begin again</button>
+    </div>
+  </div>
+
+  <!-- Earth ∞ — the memories -->
+  <div id="memories" aria-hidden="true"></div>
+
+  <!-- The letter -->
+  <article id="letter" aria-hidden="true">
+    <div class="letter-inner"></div>
+  </article>
+
+  <!-- Every version of us: the album -->
+  <div id="album" aria-hidden="true">
+    <div class="book"></div>
+  </div>
+
+  <!-- Sound: two little lights -->
+  <button id="sound" aria-label="Sound on" aria-pressed="true"><span></span><span></span></button>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

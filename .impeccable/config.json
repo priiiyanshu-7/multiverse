@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-23T09:32:18.755Z",
+        "reason": "Claude's choice: deliberate free stand-in for the brief's PP Editorial New / Canela (paid); film-title role verified in screenshots"
+      }
+    ]
+  }
+}
